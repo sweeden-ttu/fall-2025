@@ -1,0 +1,105 @@
+# Jekyll Configuration for Fall 2025 Coursework
+title: "Scott Weeden Fall 2025"
+tagline: "Master of Computer Science (In Progress)"
+description: "Course materials and lecture notes for Fall 2025 courses at Texas Tech University"
+url: "https://fall-2025.scottweeden.online"
+baseurl: ""
+
+# Theme Configuration - Using jekyll-text-theme
+remote_theme: kitian616/jekyll-TeXt-theme
+
+# Theme Customization
+text_skin: default
+highlight_theme: tomorrow-night-eighties
+
+# Author and Social Links
+author:
+  type: person
+  name: Scott Weeden
+  url: https://scottweeden.online
+  avatar: /assets/images/logo.svg
+  bio: Fall 2025 Coursework - Texas Tech University
+  email: sweeden@ttu.edu
+  linkedin: weedens
+  github: sweeden-ttu
+
+# Localization
+lang: en
+timezone: America/Chicago
+
+# Build Settings
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+
+# Pagination
+paginate: 10
+paginate_path: "/page:num"
+
+# Collections
+collections:
+  courses:
+    output: true
+    permalink: /courses/:name/
+
+# Front Matter Defaults
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article
+      sharing: true
+      license: true
+      aside:
+        toc: true
+      show_edit_on_github: false
+      show_subscribe: true
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: courses
+    values:
+      layout: article
+      aside:
+        toc: true
+
+# Plugins
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-paginate
+  - jekyll-remote-theme
+
+# Exclude from processing
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .git
+  - "*.py"
+  - README.md
+
+# Kramdown Settings
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+    css_class: 'highlight'
+
+# Theme Features
+mathjax: true
+mermaid: true
+chart: true
+
+# GitHub Repository
+repository: sweeden-ttu/fall-2025
+repository_tree: main
